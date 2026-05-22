@@ -30,3 +30,9 @@ id = "yiJUwxQ9NsfznK-EGYuw7"
 uri = "file://artifacts/wheelgo-web/src/assets/sedan.png"
 type = "image"
 title = "Elegant silver sedan"
+
+[[generated]]
+id = "-AuTskdtmR0dKaczRcKlc"
+uri = "file://artifacts/wheelgo-mobile/assets/images/icon.png"
+type = "image"
+title = "wheelgo-mobile-icon"
