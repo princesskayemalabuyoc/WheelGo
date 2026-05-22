@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "0i_AZrsNVPc0gnzGxLpsF"
+uri = "file://artifacts/wheelgo-web/src/assets/sports-car.png"
+type = "image"
+title = "Sleek electric sports car"
+
+[[generated]]
+id = "Pya94h3RjMUxrzxBqXWX-"
+uri = "file://artifacts/wheelgo-web/src/assets/suv.png"
+type = "image"
+title = "Premium black SUV"
+
+[[generated]]
+id = "39EbUQFHL376KBWY3zCfU"
+uri = "file://artifacts/wheelgo-web/src/assets/motorcycle.png"
+type = "image"
+title = "Modern sport motorcycle"
+
+[[generated]]
+id = "Nqvw7_QZeqJdr7IBUR5-2"
+uri = "file://artifacts/wheelgo-web/src/assets/van.png"
+type = "image"
+title = "Luxury passenger van"
+
+[[generated]]
+id = "yiJUwxQ9NsfznK-EGYuw7"
+uri = "file://artifacts/wheelgo-web/src/assets/sedan.png"
+type = "image"
+title = "Elegant silver sedan"

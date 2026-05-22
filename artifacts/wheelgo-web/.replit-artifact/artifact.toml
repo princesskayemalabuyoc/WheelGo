@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "WheelGo Web"
+version = "1.0.0"
+id = "artifacts/wheelgo-web"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25528
+
+[services.development]
+run = "pnpm --filter @workspace/wheelgo-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/wheelgo-web", "run", "build" ]
+publicDir = "artifacts/wheelgo-web/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25528"
+BASE_PATH = "/"

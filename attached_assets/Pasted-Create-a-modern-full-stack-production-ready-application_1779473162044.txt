@@ -1,0 +1,206 @@
+Create a modern, full-stack, production-ready application called WheelGo — a Vehicle Rental and Booking Management System developed using Vibe Coding via Replit. The system must support both mobile app and responsive web application platforms.
+
+System Overview
+
+WheelGo is a vehicle rental and booking platform where users can rent and book vehicles online. The system has two types of users:
+
+Admin
+Can access both the mobile app and web dashboard
+Manages vehicles, rentals, bookings, users, and reports
+Renter/User
+Can browse, rent, and book vehicles
+
+The system must use a real database for storing:
+
+User accounts
+Admin accounts
+Vehicle information
+Rental and booking records
+Receipts and transaction history
+Design Requirements
+
+Create a clean, modern, professional UI/UX inspired by platforms like:
+
+Airbnb
+Uber
+Turo
+Booking.com
+
+Use:
+
+Smooth animations
+Modern cards
+Responsive layouts
+Mobile-first design
+Professional color palette
+Glassmorphism or modern gradient UI
+Clean typography
+Sidebar dashboard for admin
+Bottom navigation for mobile users
+Landing Page Requirements
+
+Create a visually appealing landing page for WheelGo containing:
+
+Sections:
+Hero Section
+Large title: “WheelGo”
+Subtitle:
+“Fast, Easy, and Reliable Vehicle Rental and Booking System”
+Call-to-action buttons:
+Sign Up
+Log In
+Explore Vehicles
+About Section
+
+Explain the purpose of the system.
+
+Features Section
+
+Display cards for:
+
+Easy Booking
+Secure Transactions
+Vehicle Availability Tracking
+Digital Receipts
+Real-Time Rental Management
+Available Vehicle Preview
+
+Display sample vehicle cards with:
+
+Vehicle image
+Vehicle name
+Rental price
+Availability status
+Contact/Footer Section
+
+Include:
+
+Contact details
+Social links
+Copyright
+Authentication System
+
+Implement:
+
+Secure Sign Up
+Secure Log In
+Role-based authentication
+Session management
+Protected routes
+
+User roles:
+
+Admin
+Renter
+Admin Features
+
+Create a professional admin dashboard accessible via web and mobile.
+
+Admin Dashboard
+
+Show:
+
+Total vehicles
+Active rentals
+Total bookings
+Total users
+Revenue summary
+Recent transactions
+Charts and analytics
+Vehicle Management
+
+Admin can:
+
+Add vehicles (include picture)
+Edit vehicles
+Delete vehicles
+Upload vehicle images
+Set rental price
+Set vehicle availability
+Categorize vehicles
+
+Vehicle information should include:
+
+Vehicle name
+Type
+Brand
+Model
+Plate number
+Rental price
+Availability status
+Description
+Vehicle image
+Booking & Rental Management
+
+Admin can:
+
+Approve bookings
+Reject bookings
+View rental history
+Track active rentals
+Update rental status
+Monitor due dates
+User Management
+
+Admin can:
+
+View renters
+Manage accounts
+Disable suspicious users
+Receipt Management
+
+Generate downloadable digital receipts containing:
+
+Receipt number
+User information
+Vehicle rented
+Rental duration
+Payment amount
+Date and time
+Renter Features (Mobile App Only)
+User Dashboard
+
+Display:
+
+Welcome message
+Available vehicles
+Current rentals
+Booking history
+Browse Vehicles
+
+Users can:
+
+Search vehicles
+Filter by category
+View vehicle details
+View pricing
+Rent & Booking System
+
+Users can:
+
+Book vehicles
+Rent vehicles
+Select rental duration
+Choose pickup date
+Confirm bookings
+Receipt Viewing
+
+Users can:
+
+View digital receipts
+Download receipts
+View transaction history
+System Functionalities
+
+The system must:
+
+have landing page (responsive for mobile and desktop view)
+Store accounts securely
+Store rental and booking information
+Track vehicle availability
+Prevent double booking
+Generate receipts automatically
+Use real-time updates
+Include validation for forms
+Show success/error notifications
+Use responsive design
