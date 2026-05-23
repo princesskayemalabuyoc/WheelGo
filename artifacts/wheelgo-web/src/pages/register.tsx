@@ -14,7 +14,6 @@ const registerSchema = z.object({
   email: z.string().email("Invalid email"),
   password: z.string().min(6, "Password must be at least 6 characters"),
   phone: z.string().optional(),
-  role: z.enum(["renter", "admin"]),
 });
 
 export default function Register() {
@@ -24,18 +23,14 @@ export default function Register() {
 
   const form = useForm<z.infer<typeof registerSchema>>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { name: "", email: "", password: "", phone: "", role: "renter" },
+    defaultValues: { name: "", email: "", password: "", phone: "" },
   });
 
   const onSubmit = (data: z.infer<typeof registerSchema>) => {
-    registerMutation.mutate({ data }, {
+    registerMutation.mutate({ data: { ...data, role: "renter" } }, {
       onSuccess: (res) => {
         toast({ title: "Account created!", description: `Welcome to WheelGo, ${res.user.name}!` });
-        if (res.user.role === "admin") {
-          setLocation("/admin/dashboard");
-        } else {
-          setLocation("/renter/dashboard");
-        }
+        setLocation("/renter/dashboard");
       },
       onError: (err: any) => {
         toast({ title: "Registration failed", description: err?.message || "Something went wrong", variant: "destructive" });
@@ -48,7 +43,7 @@ export default function Register() {
       <div className="w-full max-w-md bg-card p-8 rounded-2xl shadow-xl border border-border">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-black text-primary mb-2">WheelGo</h1>
-          <p className="text-muted-foreground">Create your account</p>
+          <p className="text-muted-foreground">Create your renter account</p>
         </div>
 
         <Form {...form}>
@@ -79,25 +74,6 @@ export default function Register() {
                 <Label>Password</Label>
                 <FormControl><Input type="password" placeholder="••••••••" {...field} className="h-11 bg-muted/50" /></FormControl>
                 <FormMessage />
-              </FormItem>
-            )} />
-            <FormField control={form.control} name="role" render={({ field }) => (
-              <FormItem>
-                <Label>Account Type</Label>
-                <FormControl>
-                  <div className="grid grid-cols-2 gap-3 mt-1">
-                    {(["renter", "admin"] as const).map(r => (
-                      <button
-                        key={r}
-                        type="button"
-                        onClick={() => field.onChange(r)}
-                        className={`h-11 rounded-lg border-2 font-semibold text-sm capitalize transition-all ${field.value === r ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:border-primary/50"}`}
-                      >
-                        {r === "renter" ? "Renter" : "Admin"}
-                      </button>
-                    ))}
-                  </div>
-                </FormControl>
               </FormItem>
             )} />
             <Button type="submit" className="w-full h-12 text-lg font-bold mt-2" disabled={registerMutation.isPending}>

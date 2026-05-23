@@ -106,7 +106,7 @@ function BookingDialog({ vehicle, onClose }: { vehicle: Vehicle; onClose: () => 
 }
 
 export default function RenterVehicles() {
-  const { data: vehicles, isLoading } = useListVehicles();
+  const { data: vehicles, isLoading } = useListVehicles({ available: true });
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [bookingVehicle, setBookingVehicle] = useState<Vehicle | null>(null);
