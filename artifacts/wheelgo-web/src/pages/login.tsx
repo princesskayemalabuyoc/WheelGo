@@ -1,10 +1,9 @@
-import { useState } from "react";
-import { useLogin } from "@workspace/api-client-react";
-import { useAuth } from "@/hooks/use-auth";
+import { useLogin, getGetMeQueryKey } from "@workspace/api-client-react";
 import { useLocation, Link } from "wouter";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +19,7 @@ export default function Login() {
   const loginMutation = useLogin();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
@@ -29,6 +29,9 @@ export default function Login() {
   const onSubmit = (data: z.infer<typeof loginSchema>) => {
     loginMutation.mutate({ data }, {
       onSuccess: (res) => {
+        // Immediately update the auth cache with the freshly logged-in user
+        // so ProtectedRoute never reads stale data from a previous session
+        queryClient.setQueryData(getGetMeQueryKey(), res.user);
         toast({ title: "Welcome back!" });
         if (res.user.role === "admin") {
           setLocation("/admin/dashboard");
@@ -83,9 +86,10 @@ export default function Login() {
             </Button>
           </form>
         </Form>
-        
+
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          Don't have an account? <Link href="/register" className="text-primary font-semibold hover:underline">Sign up</Link>
+          Don't have an account?{" "}
+          <Link href="/register" className="text-primary font-semibold hover:underline">Sign up</Link>
         </div>
       </div>
     </div>

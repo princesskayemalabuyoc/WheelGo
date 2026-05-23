@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, ReactNode } from "react";
-import { useGetMe, useLogout, User } from "@workspace/api-client-react";
+import { createContext, useContext, ReactNode } from "react";
+import { useGetMe, useLogout, getGetMeQueryKey, User } from "@workspace/api-client-react";
 import { useLocation } from "wouter";
+import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 
 interface AuthContextType {
@@ -14,13 +15,14 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const { data: user, isLoading, refetch } = useGetMe({
+  const queryClient = useQueryClient();
+  const { data: user, isLoading } = useGetMe({
     query: {
       retry: false,
       staleTime: Infinity,
     } as any
   });
-  
+
   const logoutMutation = useLogout();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -28,7 +30,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const handleLogout = () => {
     logoutMutation.mutate(undefined, {
       onSuccess: () => {
-        refetch();
+        // Clear the cached user immediately so no stale role data lingers
+        queryClient.setQueryData(getGetMeQueryKey(), null);
+        queryClient.removeQueries({ queryKey: getGetMeQueryKey() });
         setLocation("/login");
         toast({ title: "Logged out successfully" });
       }

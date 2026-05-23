@@ -1,8 +1,9 @@
-import { useRegister } from "@workspace/api-client-react";
+import { useRegister, getGetMeQueryKey } from "@workspace/api-client-react";
 import { useLocation, Link } from "wouter";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +21,7 @@ export default function Register() {
   const registerMutation = useRegister();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const form = useForm<z.infer<typeof registerSchema>>({
     resolver: zodResolver(registerSchema),
@@ -29,6 +31,7 @@ export default function Register() {
   const onSubmit = (data: z.infer<typeof registerSchema>) => {
     registerMutation.mutate({ data: { ...data, role: "renter" } }, {
       onSuccess: (res) => {
+        queryClient.setQueryData(getGetMeQueryKey(), res.user);
         toast({ title: "Account created!", description: `Welcome to WheelGo, ${res.user.name}!` });
         setLocation("/renter/dashboard");
       },
