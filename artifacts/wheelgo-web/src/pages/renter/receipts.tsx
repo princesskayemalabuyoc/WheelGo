@@ -1,12 +1,12 @@
 import RenterLayout from "@/layouts/renter-layout";
 import { useAuth } from "@/hooks/use-auth";
-import { useListReceipts, useGetReceipt, getGetReceiptQueryKey } from "@workspace/api-client-react";
+import { useListReceipts, useGetReceipt } from "@workspace/api-client-react";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Receipt, Printer } from "lucide-react";
+import { Receipt } from "lucide-react";
 import { motion } from "framer-motion";
 
 function ReceiptDetail({ id, onClose }: { id: number; onClose: () => void }) {
@@ -17,7 +17,7 @@ function ReceiptDetail({ id, onClose }: { id: number; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={onClose}>
       <DialogContent className="max-w-md">
-        <div className="p-2 print:p-0" id="receipt-print">
+        <div className="p-2">
           <div className="text-center border-b border-border pb-4 mb-4">
             <h2 className="text-2xl font-black text-primary">WheelGo</h2>
             <p className="text-xs text-muted-foreground">Vehicle Rental Receipt</p>
@@ -79,13 +79,6 @@ function ReceiptDetail({ id, onClose }: { id: number; onClose: () => void }) {
               </div>
             </div>
           </div>
-          <Button
-            className="w-full mt-6"
-            variant="outline"
-            onClick={() => window.print()}
-          >
-            <Printer size={16} className="mr-2" /> Print Receipt
-          </Button>
         </div>
       </DialogContent>
     </Dialog>
@@ -102,7 +95,7 @@ export default function RenterReceipts() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-black">My Receipts</h1>
-          <p className="text-muted-foreground text-sm">Download and view your transaction receipts</p>
+          <p className="text-muted-foreground text-sm">View your transaction receipts</p>
         </div>
 
         {isLoading ? (
